@@ -64,6 +64,6 @@ This is my assumption. I have not tested it with real operators.
 - A prototype on invented sample data. The operator, the tours and the feed are made up.
 - The rules and thresholds are my own assumptions about how operators work, for example the 40% line for a price outlier.
 - Sample data for one week only, so the month view is empty outside 14 to 20 December. No login, no saving. A reload brings back the sample data.
-- Built for a laptop screen. It works on a phone but is not polished there.
+- Built for a laptop with a mouse. Hover cards and drag and drop do not work on a touch screen. On a phone you can still tap a marked slot to see its issue, and tap a new slot and then a free time to move it.
 
 Independent prototype. Not affiliated with any company.

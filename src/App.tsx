@@ -520,7 +520,10 @@ export function App() {
                 details={details}
                 onToggleDetails={() => setDetails((d) => !d)}
                 linkedIssueIds={linkedIssueIds}
-                onFilter={setFilter}
+                onFilter={(f) => {
+                  setFilter(f);
+                  setDetails(true);
+                }}
                 onSelect={(issue) => selectIssue(issue, true)}
                 onHoverIssue={setHoverIssueId}
                 tip={tip}

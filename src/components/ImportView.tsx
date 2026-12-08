@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Activity, Slot } from '../types';
 import type { ImportResult } from '../importFeed';
 import type { Summary } from '../checks';
@@ -34,7 +35,10 @@ export function ImportView(props: Props) {
   const nameOf = (id: string) => activities.find((a) => a.id === id)?.short ?? id;
   const label = (s: Slot) => `${nameOf(s.activityId)}, ${formatDay(dayOf(s.start))}, ${timeOf(s.start)}`;
   const step = applied ? 3 : result ? 3 : text.trim() ? 2 : 1;
+  // The text box opens for the sample feed, or when the user chooses to paste their own.
+  const [pasting, setPasting] = useState(false);
   const hasText = text.trim() !== '';
+  const showBox = hasText || pasting;
 
   const tiles = result
     ? ([
@@ -61,15 +65,15 @@ export function ImportView(props: Props) {
           <h2 className="section-title">Feed from your booking system</h2>
           <p className="section-hint">Paste the slots as JSON, or use the sample feed to try it. Nothing changes until you press Apply.</p>
 
-          {hasText ? (
-            <textarea className="feed" aria-label="Feed as JSON" spellCheck={false} value={text} onChange={(e) => props.onText(e.target.value)} />
+          {showBox ? (
+            <textarea className="feed" aria-label="Feed as JSON" spellCheck={false} autoFocus={pasting && !hasText} placeholder="Paste your feed here" value={text} onChange={(e) => props.onText(e.target.value)} />
           ) : (
             <div className="feed-empty">
               <p>No feed yet.</p>
               <button className="btn btn-primary" onClick={props.onLoadSample}>
                 Load sample feed
               </button>
-              <button className="link" onClick={() => props.onText(' ')}>
+              <button className="link" onClick={() => setPasting(true)}>
                 or paste your own
               </button>
             </div>
@@ -81,7 +85,7 @@ export function ImportView(props: Props) {
             </p>
           )}
 
-          {hasText && (
+          {showBox && (
             <div className="import-actions">
               <button className={result ? 'btn' : 'btn btn-primary'} onClick={props.onCompare} disabled={applied}>
                 Compare with what is on sale
